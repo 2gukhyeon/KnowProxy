@@ -1,3 +1,5 @@
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 # KnowProxy: Adapting Large Language Models by Knowledge-guided Proxy
 
 This repository contains the official code for the paper:
