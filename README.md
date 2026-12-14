@@ -17,11 +17,6 @@ We are currently refining and organizing the codebase, and will release the clea
 
 ---
 
-## License
-
-This project is licensed under the Apache License 2.0.
-See the [LICENSE](LICENSE) file for details.
-
 ## 📄 Citation
 
 ```bibtex
@@ -34,3 +29,8 @@ year={2026},
 url={https://openreview.net/forum?id=14f18NoEqO}
 }
 ```
+
+## License
+
+This project is licensed under the Apache License 2.0.
+See the [LICENSE](LICENSE) file for details.
