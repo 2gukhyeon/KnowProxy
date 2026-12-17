@@ -2,7 +2,7 @@
 
 # KnowProxy: Adapting Large Language Models by Knowledge-guided Proxy
 
-This repository contains the official code for the paper:
+This repository contains the official code for the paper accepted at **ICLR 2026**:
 
 > **KnowProxy: Adapting Large Language Models by Knowledge-guided Proxy**  
 > Gukhyeon Lee*, Yeachan Kim*, and SangKeun Lee (* equal contribution) \
