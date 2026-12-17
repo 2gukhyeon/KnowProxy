@@ -14,7 +14,7 @@ We are currently refining and organizing the codebase, and will release the clea
 ---
 
 ## News
-🎉 KnowProxy has been accepted to ICLR 2026!
+🎉 The paper is accepted to ICLR 2026!
 
 
 ---
