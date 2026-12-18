@@ -158,68 +158,16 @@ if __name__ == "__main__":
         logits_last = gen_out.scores[-2][0]          # shape: (vocab_size,)
         probs_full  = torch.softmax(logits_last, dim=-1)
 
-        for choice in answer_choices:
-            if task == "stqa":
-                p_A = sum(probs_full[id_] for id_ in choice_tokens["A"])
-                p_B = sum(probs_full[id_] for id_ in choice_tokens["B"])
-                norm_A = p_A / (p_A + p_B)
-                norm_B = p_B / (p_A + p_B)
-                if output["Final_Answer"] == "A":
-                    final_confidence = norm_A
-                else: # B
-                    final_confidence = norm_B
-            elif task == "obqa":
-                p_A = sum(probs_full[id_] for id_ in choice_tokens["A"])
-                p_B = sum(probs_full[id_] for id_ in choice_tokens["B"])
-                p_C = sum(probs_full[id_] for id_ in choice_tokens["C"])
-                p_D = sum(probs_full[id_] for id_ in choice_tokens["D"])
-                norm_A = p_A / (p_A + p_B + p_C + p_D)
-                norm_B = p_B / (p_A + p_B + p_C + p_D)
-                norm_C = p_C / (p_A + p_B + p_C + p_D)
-                norm_D = p_D / (p_A + p_B + p_C + p_D)
-                if output["Final_Answer"] == "A":
-                    final_confidence = norm_A
-                elif output["Final_Answer"] == "B":
-                    final_confidence = norm_B
-                elif output["Final_Answer"] == "C":
-                    final_confidence = norm_C
-                elif output["Final_Answer"] == "D":
-                    final_confidence = norm_D
-            elif task == "qasc":
-                p_A = sum(probs_full[id_] for id_ in choice_tokens["A"])
-                p_B = sum(probs_full[id_] for id_ in choice_tokens["B"])
-                p_C = sum(probs_full[id_] for id_ in choice_tokens["C"])
-                p_D = sum(probs_full[id_] for id_ in choice_tokens["D"])
-                p_E = sum(probs_full[id_] for id_ in choice_tokens["E"])
-                p_F = sum(probs_full[id_] for id_ in choice_tokens["F"])
-                p_G = sum(probs_full[id_] for id_ in choice_tokens["G"])
-                p_H = sum(probs_full[id_] for id_ in choice_tokens["H"])
-                norm_A = p_A / (p_A + p_B + p_C + p_D + p_E + p_F + p_G + p_H)
-                norm_B = p_B / (p_A + p_B + p_C + p_D + p_E + p_F + p_G + p_H)
-                norm_C = p_C / (p_A + p_B + p_C + p_D + p_E + p_F + p_G + p_H)
-                norm_D = p_D / (p_A + p_B + p_C + p_D + p_E + p_F + p_G + p_H)
-                norm_E = p_E / (p_A + p_B + p_C + p_D + p_E + p_F + p_G + p_H)
-                norm_F = p_F / (p_A + p_B + p_C + p_D + p_E + p_F + p_G + p_H)
-                norm_G = p_G / (p_A + p_B + p_C + p_D + p_E + p_F + p_G + p_H)
-                norm_H = p_H / (p_A + p_B + p_C + p_D + p_E + p_F + p_G + p_H)
-                if output["Final_Answer"] == "A":
-                    final_confidence = norm_A
-                elif output["Final_Answer"] == "B":
-                    final_confidence = norm_B
-                elif output["Final_Answer"] == "C":
-                    final_confidence = norm_C
-                elif output["Final_Answer"] == "D":
-                    final_confidence = norm_D
-                elif output["Final_Answer"] == "E":
-                    final_confidence = norm_E
-                elif output["Final_Answer"] == "F":
-                    final_confidence = norm_F
-                elif output["Final_Answer"] == "G":
-                    final_confidence = norm_G
-                elif output["Final_Answer"] == "H":
-                    final_confidence = norm_H
-        
-        output["Final_Confidence"] = (final_confidence.item())*100
+        answer = output["Final_Answer"]
+        output["Final_Confidence"] = None
+        if answer in choice_tokens:
+            choice_probs = {
+                choice: sum(probs_full[token_id] for token_id in token_ids)
+                for choice, token_ids in choice_tokens.items()
+            }
+            total = sum(choice_probs.values())
+            if total > 0:
+                output["Final_Confidence"] = (choice_probs[answer] / total).item() * 100
         outputs.append(output)
         
         print(f"[{idx}] answer={output}")
